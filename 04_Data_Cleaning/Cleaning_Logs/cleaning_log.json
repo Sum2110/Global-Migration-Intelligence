@@ -1,0 +1,10 @@
+{
+  "status": "SUCCESS",
+  "steps": [
+    "UN DESA Destination: 233 countries (1864 rows).",
+    "UN DESA Origin: 233 countries (1864 rows).",
+    "UN DESA Bilateral: 9348 country-to-country corridors (74784 rows).",
+    "World Bank WDI: 595 country-year rows.",
+    "KNOMAD/WBG Remittances: 425 focus rows."
+  ]
+}

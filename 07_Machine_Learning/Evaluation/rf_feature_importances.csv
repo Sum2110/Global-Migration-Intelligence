@@ -1,0 +1,11 @@
+Feature,Importance
+dest_annualized_growth_pct,0.5165116161124553
+pop_annualized_growth_pct,0.09536761272720298
+orig_annualized_growth_pct,0.08634472148558481
+migrant_share_change_pp,0.07676419746260266
+migrant_pct_pop_total,0.06303215723670123
+dest_female_pct,0.058218536947750615
+orig_to_dest_ratio,0.03294033242714213
+log_un_pop,0.028890867098106454
+log_orig_stock,0.02105863430168496
+log_dest_stock,0.020871324200768798

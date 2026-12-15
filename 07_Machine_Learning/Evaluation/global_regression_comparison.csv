@@ -1,0 +1,8 @@
+Model,Val_MAE,Val_RMSE,Val_R2,Test_MAE,Test_RMSE,Test_R2
+Baseline_Zero_Growth,3.0146,6.1998,-0.1443,2.9715,4.8976,-0.342
+Baseline_Mean_Train,2.8011,5.8112,-0.0053,2.6128,4.2843,-0.027
+Baseline_Persistence_Lag1,3.7649,8.189,-0.9964,1.6583,5.0461,-0.4246
+LinearRegression,3.0344,6.0005,-0.0719,2.388,3.9104,0.1445
+Ridge_alpha100,2.9746,5.9823,-0.0654,2.3416,3.8976,0.1501
+RandomForestRegressor,2.7388,5.5523,0.0823,1.9594,3.7877,0.1973
+GradientBoostingRegressor,2.8071,5.6145,0.0616,2.1399,3.952,0.1262

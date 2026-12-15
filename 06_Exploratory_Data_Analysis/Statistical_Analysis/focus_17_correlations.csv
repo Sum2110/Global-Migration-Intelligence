@@ -1,0 +1,9 @@
+Relationship,N,Pearson_r,Pearson_p,Spearman_rho,Spearman_p
+Log GDP per Capita vs Migrant % of Pop,136,0.5812,0.0,0.7647,0.0
+Log GDP per Capita vs Migrant Annualized Growth %,119,0.1882,0.04038,0.1979,0.03101
+5-Yr Avg GDP Growth % vs Migrant Annualized Growth %,119,0.0909,0.32564,0.0802,0.38595
+5-Yr Avg Unemployment % vs Migrant Annualized Growth %,119,-0.0002,0.998,-0.0846,0.36053
+5-Yr Avg Pop Growth % vs Migrant Annualized Growth %,119,0.1702,0.06427,0.0166,0.85767
+Inward Remittances (US$M) vs Origin Diaspora Stock,96,0.7806,0.0,0.7636,0.0
+Outward Remittances (US$M) vs Destination Migrant Stock,102,0.8502,0.0,0.8023,0.0
+Remittances (% GDP) vs Emigration (% Pop),124,0.1697,0.05948,0.3676,3e-05

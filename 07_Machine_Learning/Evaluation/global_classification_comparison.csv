@@ -1,0 +1,6 @@
+Model,Val_Accuracy,Val_MacroF1,Test_Accuracy,Test_MacroF1
+Baseline_Majority,0.485,0.2177,0.4378,0.203
+Baseline_Persistence_Lag1,0.5536,0.5083,0.8455,0.8262
+LogisticRegression,0.5021,0.4167,0.5751,0.5079
+RandomForestClassifier,0.5751,0.533,0.794,0.7663
+GradientBoostingClassifier,0.5622,0.5138,0.7682,0.7417

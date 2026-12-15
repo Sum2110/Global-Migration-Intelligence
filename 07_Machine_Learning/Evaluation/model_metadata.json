@@ -1,0 +1,21 @@
+{
+  "selected_regressor": "RandomForestRegressor",
+  "selected_classifier": "RandomForestClassifier",
+  "train_rows": 932,
+  "val_rows": 233,
+  "test_rows": 233,
+  "production_refit_rows": 1398,
+  "features": [
+    "dest_annualized_growth_pct",
+    "orig_annualized_growth_pct",
+    "pop_annualized_growth_pct",
+    "log_dest_stock",
+    "log_orig_stock",
+    "log_un_pop",
+    "migrant_pct_pop_total",
+    "migrant_share_change_pp",
+    "dest_female_pct",
+    "orig_to_dest_ratio"
+  ],
+  "un_2024_extrapolation_note": "160/233 countries (68.7%) in UN DESA Rev. 2024 have |g(2020-24) - g(2015-20)| < 0.05 pp due to UN trend extrapolation where post-2020 census data were unavailable; therefore 2015->2020 is the cleanest unextrapolated benchmark."
+}
