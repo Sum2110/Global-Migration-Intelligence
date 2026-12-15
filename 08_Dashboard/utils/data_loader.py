@@ -74,6 +74,8 @@ def fmt(v) -> str:
     return f"{v:,.0f}" if a >= 1e3 else f"{v:,.1f}"
 
 
+
+
 def fmt_short(v) -> str:
     if pd.isna(v):
         return "N/A"

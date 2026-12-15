@@ -17,20 +17,19 @@ P = {
 }
 
 PLOTLY_CONFIG = {
-    "displayModeBar": False,
-    "scrollZoom": False,
-    "doubleClick": False,
+    "displayModeBar": "hover",
+    "scrollZoom": True,
+    "doubleClick": "reset",
     "responsive": True,
 }
 
 
-def _base(fig, h=440, leg=True, l=16, r=16, t=14, b=95):
+def _base(fig, h=440, leg=True, l=16, r=16, t=16, b=95):
     fig.update_layout(
-        title=None,
         template="plotly_white",
         height=h,
         autosize=True,
-        dragmode=False,
+        dragmode="zoom",
         margin=dict(l=l, r=r, t=t, b=b),
         font=dict(family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=12, color="#1E293B"),
         paper_bgcolor="#FFFFFF",
@@ -42,21 +41,21 @@ def _base(fig, h=440, leg=True, l=16, r=16, t=14, b=95):
             y=-0.22,
             xanchor="center",
             x=0.5,
-            title_text="",
             font=dict(size=11.5),
-            itemclick=False,
-            itemdoubleclick=False,
         ),
         hoverlabel=dict(bgcolor="#0F172A", font_size=12, font_color="#FFFFFF"),
     )
-    fig.update_xaxes(automargin=True, showgrid=False, linecolor="#CBD5E1", fixedrange=True)
-    fig.update_yaxes(automargin=True, gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", fixedrange=True)
+    fig.update_xaxes(automargin=True, showgrid=False, linecolor="#CBD5E1", fixedrange=False)
+    fig.update_yaxes(automargin=True, gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", fixedrange=False)
     return fig
 
 
 def fig_map(df, col, lbl, scale="Blues"):
+    clean_df = df.copy()
+    clean_df["entity_name"] = clean_df["entity_name"].fillna("Unknown").astype(str)
+    clean_df["plotly_country"] = clean_df["plotly_country"].fillna("Unknown").astype(str)
     fig = px.choropleth(
-        df,
+        clean_df,
         locations="plotly_country",
         locationmode="country names",
         color=col,
@@ -97,7 +96,7 @@ def fig_map(df, col, lbl, scale="Blues"):
             title=dict(text=lbl, side="bottom", font=dict(size=11.5)),
         )
     )
-    return _base(fig, h=460, leg=False, l=6, r=6, t=8, b=55)
+    return _base(fig, h=460, leg=False, l=6, r=6, t=10, b=55)
 
 
 def fig_global_dual(agg):
@@ -129,9 +128,9 @@ def fig_global_dual(agg):
         secondary_y=True,
     )
     fig = _base(fig, h=440, leg=True, l=16, r=16, t=24, b=110)
-    fig.update_xaxes(title_text="Reference Year", fixedrange=True)
-    fig.update_yaxes(title_text="Migrants (Millions)", secondary_y=False, range=[0, 365], gridcolor="#F1F5F9", fixedrange=True)
-    fig.update_yaxes(title_text="Share of World Pop (%)", secondary_y=True, range=[2.4, 4.15], showgrid=False, fixedrange=True)
+    fig.update_xaxes(title_text="Reference Year", fixedrange=False)
+    fig.update_yaxes(title_text="Migrants (Millions)", secondary_y=False, range=[0, 365], gridcolor="#F1F5F9", fixedrange=False)
+    fig.update_yaxes(title_text="Share of World Pop (%)", secondary_y=True, range=[2.4, 4.15], showgrid=False, fixedrange=False)
     return fig
 
 
@@ -277,7 +276,9 @@ def fig_multi(df, col, lbl):
 
 
 def fig_sankey(df, n=10):
-    t = df.dropna(subset=["migrant_stock"]).nlargest(n, "migrant_stock")
+    t = df.dropna(subset=["migrant_stock"]).nlargest(n, "migrant_stock").copy()
+    t["orig_name"] = t["orig_name"].astype(str)
+    t["dest_name"] = t["dest_name"].astype(str)
     o = [f"O:{x}" for x in t["orig_name"].unique()]
     d = [f"D:{x}" for x in t["dest_name"].unique()]
     nd = o + d
@@ -290,12 +291,14 @@ def fig_sankey(df, n=10):
                 thickness=18,
                 label=[x[2:] for x in nd],
                 color=["#D97706"] * len(o) + ["#0D9488"] * len(d),
+                hovertemplate="%{label}<br>Connected Total: %{value:,.0f}<extra></extra>",
             ),
             link=dict(
                 source=[ix[f"O:{x}"] for x in t["orig_name"]],
                 target=[ix[f"D:{x}"] for x in t["dest_name"]],
                 value=t["migrant_stock"].tolist(),
                 color="rgba(37,99,235,0.24)",
+                hovertemplate="%{source.label} → %{target.label}<br>Migrant Stock: %{value:,.0f}<extra></extra>",
             ),
         )
     )
